@@ -6,8 +6,36 @@ on:
       - dev
   workflow_dispatch:
 
+concurrency:
+  group: nightly-build
+  cancel-in-progress: true
+
 jobs:
+  prepare-nightly:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clear existing nightly release and tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete nightly --repo "${{ github.repository }}" --yes --cleanup-tag || true
+          gh api --method DELETE "repos/${{ github.repository }}/git/refs/tags/nightly" || true
+
+      - name: Create fresh nightly pre-release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create nightly \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --prerelease \
+            --title "Docpine (Nightly)" \
+            --notes "Automated nightly pre-release build from branch dev (run #${{ github.run_number }})."
+
   build-nightly:
+    needs: prepare-nightly
     permissions:
       contents: write
     strategy:
