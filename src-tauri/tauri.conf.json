@@ -39,8 +39,9 @@
     "active": true,
     "createUpdaterArtifacts": true,
     "targets": [
-      "nsis",
+      "app",
       "dmg",
+      "nsis",
       "deb",
       "appimage"
     ],

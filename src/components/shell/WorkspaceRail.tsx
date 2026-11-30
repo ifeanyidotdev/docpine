@@ -352,7 +352,7 @@ export function WorkspaceRail() {
         className="relative pt-2 flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition-opacity cursor-pointer"
       >
         <Database className="w-4 h-4 text-emerald-400" />
-        <span className="text-[9px] font-mono tracking-wider text-zinc-500">
+        <span className="max-w-[54px] truncate text-[9px] font-mono tracking-wider text-zinc-500">
           v{currentVersion || "0.1.0"}
         </span>
         {updateStatus === "ready" && (
